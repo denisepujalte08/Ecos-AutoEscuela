@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { SubirAlTope } from '@/components/SubirAlTope';
 import { exigirPersonal } from '@/lib/auth/personal';
 import { listarPedidos, type Pedido } from '@/lib/booking/pedidos';
 import { formatearPesos } from '@/lib/cursos';
@@ -33,6 +34,7 @@ async function Contenido({ searchParams }: { searchParams: PageProps<'/panel/ped
 
   return (
     <>
+      {aviso && <SubirAlTope senal={aviso} />}
       {aviso && (
         <p
           role={aviso.tipo === 'error' ? 'alert' : 'status'}
