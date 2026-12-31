@@ -30,6 +30,14 @@ async function Marco({ children }: { children: ReactNode }) {
           </Link>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-muted-foreground sm:inline">{alumno.nombre}</span>
+            <Link
+              href="/"
+              className="font-semibold text-primary-dark underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span aria-hidden="true">← </span>
+              <span className="hidden sm:inline">Volver al inicio</span>
+              <span className="sm:hidden">Inicio</span>
+            </Link>
             <form action={cerrarSesionAlumno}>
               <button
                 type="submit"
