@@ -6,6 +6,7 @@ import type { EstadoPedido, ValoresPedido } from '@/lib/booking/pedido';
 import { formatearPesos } from '@/lib/cursos';
 import { MENSAJES, whatsappUrl } from '@/lib/site';
 import { Boton } from '@/components/sitio/Boton';
+import { SubirAlTope } from '@/components/SubirAlTope';
 import { crearPedido } from './actions';
 
 export type CursoOpcion = { id: string; nombre: string; clases: number; precio: number };
@@ -37,7 +38,14 @@ export function FormularioCompra({
   );
   const [metodo, setMetodo] = useState(valores.metodo);
 
-  if (estado.estado === 'ok') return <Confirmacion pedido={estado.pedido} />;
+  if (estado.estado === 'ok') {
+    return (
+      <>
+        <SubirAlTope senal={estado} />
+        <Confirmacion pedido={estado.pedido} />
+      </>
+    );
+  }
 
   const curso = cursos.find((c) => c.id === courseId);
   const metodoElegido = metodo === 'efectivo' || metodo === 'transferencia' ? metodo : null;
@@ -46,9 +54,12 @@ export function FormularioCompra({
   return (
     <form action={accion} noValidate className="mx-auto w-full max-w-2xl space-y-8">
       {estado.estado === 'error' && (
-        <p role="alert" className="rounded-lg border border-red-600/40 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-          {estado.mensaje}
-        </p>
+        <>
+          <SubirAlTope senal={estado} />
+          <p role="alert" className="rounded-lg border border-red-600/40 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+            {estado.mensaje}
+          </p>
+        </>
       )}
 
       <fieldset aria-describedby={errores.courseId ? 'error-courseId' : undefined}>
