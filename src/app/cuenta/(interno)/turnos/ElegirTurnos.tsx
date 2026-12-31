@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useActionState, useMemo, useState } from 'react';
+import { SubirAlTope } from '@/components/SubirAlTope';
 import { conMayuscula, lunesDe, rotuloDia, rotuloFecha, rotuloSemana } from '@/lib/calendario/fechas';
 import type { DiaConTurnos, EstadoTurnos } from '@/lib/booking/turnos';
 import { reservar } from './actions';
@@ -59,9 +60,12 @@ export function ElegirTurnos({ curso, clases, dias }: { curso: string; clases: n
       </div>
 
       {estado.estado === 'error' && (
-        <p role="alert" className="rounded-lg border border-red-600/40 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-          {estado.mensaje}
-        </p>
+        <>
+          <SubirAlTope senal={estado} />
+          <p role="alert" className="rounded-lg border border-red-600/40 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+            {estado.mensaje}
+          </p>
+        </>
       )}
 
       <div className="flex flex-wrap items-center gap-2">

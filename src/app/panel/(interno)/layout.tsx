@@ -43,6 +43,14 @@ async function Marco({ children }: { children: ReactNode }) {
             <span className="hidden text-muted-foreground sm:inline">
               {personal.email} · {personal.rol === 'owner' ? 'Dueño' : 'Administración'}
             </span>
+            <Link
+              href="/"
+              className="font-semibold text-primary-dark underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span aria-hidden="true">← </span>
+              <span className="hidden sm:inline">Volver al inicio</span>
+              <span className="sm:hidden">Inicio</span>
+            </Link>
             <form action={cerrarSesion}>
               <button
                 type="submit"
